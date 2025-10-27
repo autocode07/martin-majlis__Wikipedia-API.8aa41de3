@@ -519,7 +519,7 @@ class Wikipedia:
                 section_stack.pop()
                 section_stack.append(section)
             else:
-                for _ in range(len(section_stack) - sec_level + 1):
+                for _ in range(len(section_stack) + 1):
                     section_stack.pop()
                 section_stack.append(section)
 
