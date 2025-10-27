@@ -516,11 +516,11 @@ class Wikipedia:
             if sec_level > len(section_stack):
                 section_stack.append(section)
             elif sec_level == len(section_stack):
-                section_stack.pop()
-                section_stack.append(section)
-            else:
                 for _ in range(len(section_stack) - sec_level + 1):
                     section_stack.pop()
+                section_stack.append(section)
+            else:
+                section_stack.pop()
                 section_stack.append(section)
 
             section_stack[len(section_stack) - 2]._section.append(section)
