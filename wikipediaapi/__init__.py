@@ -831,9 +831,6 @@ class WikipediaPage:
         if name not in self.ATTRIBUTES_MAPPING:
             return self.__getattribute__(name)
 
-        if name in self._attributes:
-            return self._attributes[name]
-
         for call in self.ATTRIBUTES_MAPPING[name]:
             if not self._called[call]:
                 self._fetch(call)
