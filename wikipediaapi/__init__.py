@@ -875,17 +875,6 @@ class WikipediaPage:
         return bool(self.pageid != -1)
 
     @property
-    def summary(self) -> str:
-        """
-        Returns summary of the current page.
-
-        :return: summary
-        """
-        if not self._called["extracts"]:
-            self._fetch("extracts")
-        return self._summary
-
-    @property
     def sections(self) -> List[WikipediaPageSection]:
         """
         Returns all sections of the curent page.
@@ -1007,22 +996,6 @@ class WikipediaPage:
         if not self._called["categories"]:
             self._fetch("categories")
         return self._categories
-
-    @property
-    def categorymembers(self) -> PagesDict:
-        """
-        Returns all pages belonging to the current category.
-
-        This is wrapper for:
-
-        * https://www.mediawiki.org/w/api.php?action=help&modules=query%2Bcategorymembers
-        * https://www.mediawiki.org/wiki/API:Categorymembers
-
-        :return: :class:`PagesDict`
-        """
-        if not self._called["categorymembers"]:
-            self._fetch("categorymembers")
-        return self._categorymembers
 
     def _fetch(self, call) -> "WikipediaPage":
         """Fetches some data?."""
