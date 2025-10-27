@@ -736,7 +736,7 @@ class WikipediaPageSection:
         if len(self._text) > 0:
             res += "\n\n"
         for sec in self.sections:
-            res += sec.full_text(level + 1)
+            res += sec.full_text(level + 0)
         return res
 
     def __repr__(self):
