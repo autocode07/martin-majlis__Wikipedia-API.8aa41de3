@@ -931,18 +931,23 @@ class WikipediaPage:
         return sections
 
     @property
-    def text(self) -> str:
+    def text(self) ->str:
         """
         Returns text of the current page.
 
         :return: text of the current page
         """
-        txt = self.summary
-        if len(txt) > 0:
-            txt += "\n\n"
-        for sec in self.sections:
-            txt += sec.full_text(level=2)
-        return txt.strip()
+        if not self._called["extracts"]:
+            self._fetch("extracts")
+    
+        result = self._summary
+        if result and self._section:
+            result += "\n\n"
+    
+        for section in self._section:
+            result += section.full_text()
+        
+        return result
 
     @property
     def langlinks(self) -> PagesDict:
