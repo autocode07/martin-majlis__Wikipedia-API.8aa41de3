@@ -834,11 +834,6 @@ class WikipediaPage:
         if name in self._attributes:
             return self._attributes[name]
 
-        for call in self.ATTRIBUTES_MAPPING[name]:
-            if not self._called[call]:
-                self._fetch(call)
-                return self._attributes[name]
-
     @property
     def language(self) -> str:
         """
