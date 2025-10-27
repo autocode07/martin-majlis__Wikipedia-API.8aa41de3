@@ -695,15 +695,6 @@ class WikipediaPageSection:
         """
         return self._text
 
-    @property
-    def sections(self) -> List["WikipediaPageSection"]:
-        """
-        Returns subsections of the current section.
-
-        :return: subsections of the current section
-        """
-        return self._section
-
     def section_by_title(self, title: str) -> Optional["WikipediaPageSection"]:
         """
         Returns subsections of the current section with given title.
