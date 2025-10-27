@@ -849,7 +849,7 @@ class WikipediaPage:
         return str(self._attributes["language"])
 
     @property
-    def title(self) -> str:
+    def title(self) ->str:
         """
         Returns title of the current page.
 
